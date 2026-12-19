@@ -1,0 +1,28 @@
+# =====================================================================
+#  Render Blueprint de Comedor Nony's
+#  En Render: New -> Blueprint -> elige este repositorio. Render crea el
+#  servicio con esta configuración y te PIDE los valores marcados con
+#  "sync: false" (host, puerto y contraseña de Railway). Así ninguna
+#  contraseña queda escrita en el código ni en GitHub.
+# =====================================================================
+services:
+  - type: web
+    name: comedor-nonys
+    runtime: docker          # usa el Dockerfile de este repositorio
+    plan: free               # cámbialo a "starter" si no quieres que se duerma
+    region: virginia         # cerca de "US East" de Railway
+    branch: main
+    autoDeploy: true         # cada git push vuelve a publicar
+    envVars:
+      - key: APP_ENV
+        value: produccion
+      - key: DB_HOST         # host público de Railway (xxxx.proxy.rlwy.net)
+        sync: false
+      - key: DB_PORT         # puerto público de Railway (no es 3306)
+        sync: false
+      - key: DB_USER
+        value: root
+      - key: DB_PASS         # contraseña de Railway (MYSQLPASSWORD)
+        sync: false
+      - key: DB_NAME
+        value: comedor_nonys

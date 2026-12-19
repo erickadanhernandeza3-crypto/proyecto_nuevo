@@ -1,0 +1,687 @@
+/*
+ * Página pública de Comedor Nony's
+ * Diseño blanco y moderno sobre Bootstrap 5. Los colores de la marca
+ * (fucsia, cempasúchil y turquesa) se usan solo como acentos.
+ * Mobile-first: los estilos base son para celular y los @media
+ * agregan cambios para pantallas más grandes.
+ */
+:root {
+  --blanco: #ffffff;
+  --gris-fondo: #f6f5f3;     /* fondo de secciones, cálido */
+  --gris-borde: #ebe8e4;
+  --texto: #1c1917;          /* casi negro */
+  --texto-suave: #6b6560;
+  --fucsia: #e6007e;
+  --fucsia-oscuro: #c4006b;
+  --cempasuchil: #ffa51f;
+  --turquesa: #19c3b1;
+  --verde-abierto: #0e9f6e;
+
+  --radio: 1.25rem;
+  --sombra: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.06);
+  --sombra-alta: 0 2px 4px rgba(28, 25, 23, 0.06), 0 16px 40px rgba(28, 25, 23, 0.12);
+
+  /* Variables de Bootstrap ajustadas */
+  --bs-body-font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  --bs-body-color: var(--texto);
+  --bs-body-bg: var(--blanco);
+  --bs-link-color-rgb: 230, 0, 126;
+  --bs-link-hover-color-rgb: 196, 0, 107;
+}
+
+body {
+  padding-bottom: 6rem;      /* espacio para la barra flotante del carrito */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Texto con degradado de la marca (fucsia -> cempasúchil) */
+.degradado {
+  background: linear-gradient(90deg, var(--fucsia), var(--cempasuchil));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Encabezado (hero) ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 0 2.5rem;
+  background: var(--blanco);
+}
+/* Tres manchas de color muy difuminadas: dan vida sin recargar */
+.hero-luces span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+}
+.hero-luces span:nth-child(1) {
+  width: 320px; height: 320px;
+  background: var(--fucsia);
+  top: -140px; right: -80px;
+}
+.hero-luces span:nth-child(2) {
+  width: 260px; height: 260px;
+  background: var(--cempasuchil);
+  top: 40px; right: 160px;
+  opacity: 0.3;
+}
+.hero-luces span:nth-child(3) {
+  width: 240px; height: 240px;
+  background: var(--turquesa);
+  bottom: -160px; left: -60px;
+  opacity: 0.22;
+}
+.hero-contenido {
+  position: relative;        /* queda encima de las manchas */
+}
+.titulo-marca {
+  font-weight: 800;
+  font-size: clamp(2.6rem, 11vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin: 1rem 0 0.75rem;
+}
+.lema {
+  font-size: 1.1rem;
+  color: var(--texto-suave);
+  max-width: 34rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Estado Abierto / Cerrado */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 1px solid;
+}
+.estado .punto {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.estado.abierto {
+  color: var(--verde-abierto);
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.estado.abierto .punto {
+  box-shadow: 0 0 0 0 currentColor;
+  animation: pulso 1.8s infinite;
+}
+.estado.cerrado {
+  color: #b42318;
+  background: #fef3f2;
+  border-color: #fecdca;
+}
+@keyframes pulso {
+  70% { box-shadow: 0 0 0 7px transparent; }
+}
+
+/* Chips de datos del negocio */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--gris-borde);
+  backdrop-filter: blur(6px);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+.chip i {
+  color: var(--fucsia);
+}
+.acciones-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.btn-oscuro,
+.btn-claro {
+  border-radius: 999px;
+  padding: 0.7rem 1.3rem;
+  font-weight: 700;
+}
+.btn-oscuro {
+  background: var(--texto);
+  color: #fff;
+}
+.btn-oscuro:hover {
+  background: #000;
+  color: #fff;
+}
+.btn-claro {
+  background: var(--blanco);
+  color: var(--texto);
+  border: 1px solid var(--gris-borde);
+}
+.btn-claro:hover {
+  border-color: var(--texto);
+}
+
+/* ---------- Barra fija de categorías ---------- */
+.barra-categorias {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--gris-borde);
+}
+.barra-categorias .nav {
+  overflow-x: auto;           /* en celular se desliza de lado */
+  gap: 0.4rem;
+  padding: 0.7rem 0;
+  scrollbar-width: none;
+}
+.barra-categorias .nav::-webkit-scrollbar {
+  display: none;
+}
+.barra-categorias .nav-link {
+  white-space: nowrap;
+  color: var(--texto);
+  background: var(--gris-fondo);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background 0.2s, color 0.2s;
+}
+.barra-categorias .nav-link:hover {
+  background: var(--gris-borde);
+}
+.barra-categorias .nav-link.active {
+  background: var(--texto);
+  color: #fff;
+}
+.barra-categorias .nav-link .bi-star-fill {
+  color: var(--cempasuchil);
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+  padding: 2.25rem 0 0.5rem;
+  scroll-margin-top: 70px;    /* para que el título no quede debajo de la barra fija */
+}
+#menu {
+  scroll-margin-top: 70px;
+}
+.titulo-seccion {
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.1rem;
+}
+.sobretitulo {
+  display: inline-block;
+  color: var(--fucsia);
+  background: #fdf0f7;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+/* Comida del día: fondo gris cálido y tarjetas que se deslizan de lado en celular */
+.seccion-hoy {
+  background: var(--gris-fondo);
+  padding-bottom: 2rem;
+}
+.carrusel-hoy {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 80%;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.25rem 0.25rem 1rem;
+  margin: 0 -0.25rem;
+  scrollbar-width: none;
+}
+.carrusel-hoy::-webkit-scrollbar {
+  display: none;
+}
+.carrusel-hoy > .platillo {
+  scroll-snap-align: start;
+}
+
+/* ---------- Platillo ---------- */
+.lista-platillos {
+  display: grid;
+  gap: 0.85rem;
+}
+.platillo {
+  display: flex;
+  gap: 0.9rem;
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: var(--radio);
+  padding: 0.75rem;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.platillo:hover {
+  box-shadow: var(--sombra);
+}
+.platillo-foto {
+  position: relative;
+  flex: 0 0 100px;
+  height: 100px;
+  border-radius: 0.9rem;
+  overflow: hidden;
+}
+.platillo-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Sin foto: degradado suave con un ícono */
+.sin-foto {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: var(--fucsia);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 165, 31, 0.25), transparent 60%),
+    radial-gradient(circle at 80% 90%, rgba(230, 0, 126, 0.18), transparent 55%),
+    #fbf8f5;
+}
+.platillo-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.platillo-nombre {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.2rem;
+}
+.platillo-desc {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  margin-bottom: 0.6rem;
+  flex-grow: 1;
+  /* máximo 3 renglones de descripción */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.platillo-pie {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;   /* sin precio, el botón Agregar va a la derecha */
+  gap: 0.5rem;
+}
+.precio {
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+/* Tarjeta grande de comida del día: foto arriba */
+.platillo-destacado {
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  box-shadow: var(--sombra);
+}
+.platillo-destacado:hover {
+  box-shadow: var(--sombra-alta);
+  transform: translateY(-3px);
+}
+.platillo-destacado .platillo-foto {
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+.platillo-destacado .sin-foto {
+  font-size: 2.6rem;
+}
+.platillo-destacado .platillo-info {
+  padding: 1rem 1.1rem 1.1rem;
+}
+.platillo-destacado .platillo-nombre {
+  font-size: 1.2rem;
+}
+.etiqueta-hoy {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.etiqueta-hoy i {
+  color: var(--cempasuchil);
+}
+
+/* Botón Agregar y contador +/- (mínimo 40 px: fácil de tocar con el dedo) */
+.btn-agregar {
+  border: 0;
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 0 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--fucsia);
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-agregar:hover {
+  background: var(--fucsia-oscuro);
+}
+.btn-agregar:active,
+.contador button:active {
+  transform: scale(0.94);
+}
+.contador {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--gris-fondo);
+  border-radius: 999px;
+  padding: 3px;
+}
+.contador button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--texto);
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.12);
+  font-weight: 700;
+}
+.contador button[data-accion="mas"] {
+  background: var(--fucsia);
+  color: #fff;
+}
+.contador .cantidad {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 800;
+}
+
+/* ---------- Barra flotante del carrito ---------- */
+.barra-carrito {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  z-index: 1030;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 0.55rem 0.55rem 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--texto);
+  box-shadow: 0 12px 32px rgba(28, 25, 23, 0.35);
+}
+.barra-carrito > span:last-child {
+  background: var(--fucsia);
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+}
+
+/* ---------- Hoja del pedido ---------- */
+.hoja.offcanvas-bottom {
+  height: 92vh;
+  border: 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--blanco);
+}
+.hoja-asa {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--gris-borde);
+  margin: 0.6rem auto 0;
+}
+.hoja .titulo-seccion {
+  margin-bottom: 0;
+}
+.resumen li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--gris-borde);
+}
+.resumen .r-nombre {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.resumen .r-subtotal {
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Aviso de que el total se ve en el mensaje de WhatsApp */
+.nota-total {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  background: #effaf3;
+  color: #146c3a;
+  border-radius: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.nota-total i {
+  color: #25d366;
+  font-size: 1.1rem;
+}
+.form-label {
+  font-weight: 600;
+}
+.form-control {
+  border-radius: 0.85rem;
+  padding: 0.7rem 0.9rem;
+  border-color: var(--gris-borde);
+  background: var(--gris-fondo);
+}
+.form-control:focus {
+  background: var(--blanco);
+  border-color: var(--fucsia);
+  box-shadow: 0 0 0 0.2rem rgba(230, 0, 126, 0.15);
+}
+.form-control::placeholder {
+  color: #a8a29e;
+}
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+/*
+ * Las opciones son botones de Bootstrap (.btn). Bootstrap pinta cada estado
+ * (normal, hover, marcado) con sus propias variables --bs-btn-*; si no se
+ * definen, en hover el borde queda transparente. Por eso se definen todas aquí.
+ */
+.btn-opcion {
+  --bs-btn-color: var(--texto);
+  --bs-btn-bg: var(--blanco);
+  --bs-btn-border-color: var(--gris-borde);
+  --bs-btn-hover-color: var(--texto);
+  --bs-btn-hover-bg: var(--gris-fondo);
+  --bs-btn-hover-border-color: #d6d3d1;
+  --bs-btn-active-color: var(--fucsia);
+  --bs-btn-active-bg: #fdf0f7;
+  --bs-btn-active-border-color: var(--fucsia);
+  --bs-btn-border-width: 1.5px;
+  border-radius: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.7rem 0.3rem;
+}
+.btn-opcion i {
+  display: block;
+  font-size: 1.3rem;
+  margin-bottom: 0.15rem;
+}
+/* Botón "Cancelar pedido": discreto, se pone rojo al pasar el mouse */
+.btn-cancelar {
+  --bs-btn-color: var(--texto-suave);
+  --bs-btn-hover-color: #b42318;
+  --bs-btn-hover-bg: #fef3f2;
+  --bs-btn-active-color: #b42318;
+  --bs-btn-active-bg: #fee4e2;
+  border-radius: 999px;
+  padding: 0.75rem;
+  font-weight: 600;
+}
+.btn-confirmar {
+  background: var(--fucsia);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.95rem;
+  border-radius: 999px;
+}
+.btn-confirmar:hover,
+.btn-confirmar:focus {
+  background: var(--fucsia-oscuro);
+  color: #fff;
+}
+.btn-confirmar:disabled {
+  background: #d6d3d1;
+  color: #fff;
+}
+.btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+  font-weight: 700;
+  padding: 0.95rem;
+  border-radius: 999px;
+}
+.btn-whatsapp:hover {
+  background: #1ebe5a;
+  color: #fff;
+}
+#btn-otro-pedido {
+  border-radius: 999px;
+  padding: 0.8rem;
+}
+.aviso-cerrado {
+  background: #fef3f2;
+  color: #b42318;
+  border-radius: 0.9rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.icono-ok {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--turquesa), var(--verde-abierto));
+  box-shadow: 0 10px 25px rgba(14, 159, 110, 0.3);
+}
+.numero-pedido {
+  font-size: 1.4rem;
+}
+.numero-pedido strong {
+  font-weight: 800;
+  color: var(--fucsia);
+}
+
+/* Campo trampa: fuera de la pantalla (no display:none, algunos robots lo detectan) */
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  margin-top: 3rem;
+  background: var(--gris-fondo);
+  color: var(--texto-suave);
+}
+.pie-marca {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+  color: var(--texto);
+}
+
+/* ---------- Tablet y escritorio ---------- */
+@media (min-width: 768px) {
+  .hero {
+    padding: 4.5rem 0 3.5rem;
+  }
+  .hero-luces span:nth-child(1) {
+    width: 520px; height: 520px;
+    top: -220px; right: -120px;
+  }
+  .hero-luces span:nth-child(2) {
+    width: 380px; height: 380px;
+    right: 280px;
+  }
+  .lista-platillos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .carrusel-hoy {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: visible;
+  }
+  .platillo-foto {
+    flex-basis: 120px;
+    height: 120px;
+  }
+  .barra-carrito {
+    left: 50%;
+    right: auto;
+    width: 460px;
+    transform: translateX(-50%);
+  }
+  .hoja.offcanvas-bottom {
+    height: 88vh;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+}

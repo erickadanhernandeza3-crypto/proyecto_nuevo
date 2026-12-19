@@ -1,0 +1,111 @@
+/* Panel de administración: tema claro y sobrio, con los acentos de Nony's. */
+:root {
+  --nonys-fucsia: #e6007e;
+  --nonys-fucsia-oscuro: #b80065;
+  --nonys-cempasuchil: #ffa51f;
+  --nonys-morado: #150f1a;
+}
+
+body {
+  background: #f6f5f8;
+}
+
+.marca {
+  font-weight: 800;
+  color: var(--nonys-morado);
+  letter-spacing: -0.02em;
+}
+.marca::after {               /* puntito fucsia después del nombre */
+  content: ".";
+  color: var(--nonys-fucsia);
+}
+
+/* Botón principal con el fucsia de la marca */
+.btn-nonys {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--nonys-fucsia);
+  --bs-btn-border-color: var(--nonys-fucsia);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--nonys-fucsia-oscuro);
+  --bs-btn-hover-border-color: var(--nonys-fucsia-oscuro);
+  --bs-btn-active-bg: var(--nonys-fucsia-oscuro);
+  --bs-btn-disabled-bg: var(--nonys-fucsia);
+  --bs-btn-disabled-border-color: var(--nonys-fucsia);
+}
+
+.navbar .nav-link.active {
+  color: var(--nonys-fucsia);
+  font-weight: 600;
+}
+
+.form-check-input:checked {
+  background-color: var(--nonys-fucsia);
+  border-color: var(--nonys-fucsia);
+}
+
+/* Login */
+.login-fondo {
+  background: linear-gradient(135deg, #150f1a 0%, #3a1238 100%);
+}
+.login-tarjeta {
+  width: 100%;
+  max-width: 380px;
+}
+
+/* Tarjetas de platillos */
+.foto-platillo {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #eceaf0;
+}
+.sin-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: #b9b4c2;
+}
+.precio {
+  font-weight: 700;
+  color: var(--nonys-fucsia);
+  white-space: nowrap;
+}
+.etiqueta-comida {
+  background: var(--nonys-cempasuchil);
+  color: var(--nonys-morado);
+}
+.tarjeta-platillo.inactivo {
+  opacity: 0.55;            /* se ve "apagada" pero se puede reactivar */
+}
+
+/* Vista previa de la foto en el modal */
+.vista-previa {
+  aspect-ratio: 4 / 3;
+  border: 2px dashed #d6d2dc;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: #faf9fb;
+}
+.vista-previa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Pedidos */
+.fila-pedido.pedido-nuevo {
+  --bs-table-bg: #fff4f9;                   /* rosa suave: pedido sin atender */
+}
+.fila-pedido.pedido-nuevo > td:first-child {
+  box-shadow: inset 4px 0 0 var(--nonys-fucsia);
+}
+.fila-pedido.recien-llegado > td {
+  animation: destello 1s ease-in-out 3;     /* parpadea 3 veces al llegar */
+}
+@keyframes destello {
+  50% { background: #ffd6ea; }
+}
